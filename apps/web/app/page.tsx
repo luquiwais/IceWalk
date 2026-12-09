@@ -87,6 +87,21 @@ const DATA: { layer: string; source: string; decision: string; official?: boolea
   { layer: "Precursor mission", source: "NASA SkyFall mission information", decision: "Radar tool on the site card" },
 ];
 
+/** Contact for the team (mailto). */
+const CONTACT = "guidojacofskyy@gmail.com";
+
+/**
+ * Who did what, from the Git history and docs/ROLES.md. `linkedin` stays null until the person
+ * confirms their profile URL: the link only renders when it is set.
+ */
+const TEAM: { name: string; role: string; did: string; linkedin: string | null }[] = [
+  { name: "Lucas Waisbaum", role: "Ice model and team lead", did: "The probability-of-ice model (regional prior, local GP, calibration on 383 impacts), the value of measuring, product scope and most of the web integration.", linkedin: null },
+  { name: "Simon Mersich", role: "Planner and backend", did: "The FastAPI planner: flight rules, walk-back margin, EVA window and live plan edits; the helmet view and the EV1-IV link across devices.", linkedin: null },
+  { name: "Guido Jacofsky", role: "Vision and deployment", did: "Boulder and corridor detection on HiRISE for traversability and the 3D rock catalog; the deployed API and web, and their fixes.", linkedin: null },
+  { name: "José Barceló", role: "Web design and vision", did: "The visual design pass of the web and its four-phase navigation; the Mask R-CNN boulder detector trained on BoulderNet.", linkedin: null },
+  { name: "Eitan Feldman", role: "Design system, video and pitch", did: "The visionOS-style design system, the demo and pitch videos (Blender and Remotion) and the submission.", linkedin: null },
+];
+
 export default function Landing() {
   return (
     <div className="landing">
@@ -98,6 +113,8 @@ export default function Landing() {
           <a href="#evidence">Evidence</a>
           <a href="#data">Data</a>
           <a href="#limits">Limits</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
         </nav>
         <Link href="/app" className="landing-cta landing-cta-small">Open the planner</Link>
       </header>
@@ -214,6 +231,31 @@ export default function Landing() {
             <li>The shadow-based boulder detector is a hazard map, not a rock census (F1 0.30-0.49 for boulders of 3 m or more against expert labels).</li>
             <li>The EVA is simulated: the helmet waypoints are a concept of AR cues, and radar performance and suit antenna heights are assumptions.</li>
           </ul>
+        </section>
+
+        <section id="team" className="landing-section" aria-labelledby="team-title">
+          <h2 id="team-title">About us</h2>
+          <p className="landing-section-lead">Team Darionautas, Buenos Aires. Five people, one EVA planner, built for NASA Space Apps Challenge 2026.</p>
+          <div className="landing-team">
+            {TEAM.map((m) => (
+              <article key={m.name}>
+                <h3>{m.name}</h3>
+                <p className="landing-team-role">{m.role}</p>
+                <p>{m.did}</p>
+                {m.linkedin ? (
+                  <a href={m.linkedin} className="landing-team-link" target="_blank" rel="noopener">LinkedIn</a>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="landing-section" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p className="landing-section-lead">Questions, feedback or a mission to plan? Write to us.</p>
+          <div className="landing-actions">
+            <a href={`mailto:${CONTACT}?subject=IceWalk`} className="landing-cta">{CONTACT}</a>
+          </div>
         </section>
 
         <section className="landing-end" aria-labelledby="end-title">
